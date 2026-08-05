@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ── Design System Tokens ─────────────────────────────────────────────────── */
+:root {
+  --primary:        #B4563E;   /* terracotta */
+  --primary-dark:   #923F2B;   /* deep terracotta */
+  --primary-light:  #F5E6DF;   /* pale terracotta */
+  --secondary:      #E2A377;   /* warm tan */
+  --bg:             #FDF6EC;   /* cream */
+  --bg-warm:        #FAF0E3;   /* slightly deeper cream */
+  --text:           #2A1F1A;   /* warm near-black */
+  --text-muted:     #7A6558;   /* warm medium brown */
+  --border:         #E8D9CC;   /* warm light border */
+  --card:           #FFFFFF;
+  --sidebar-bg:     #2A1F1A;   /* warm dark (sidebar) */
+  --success:        #2D9E6B;
+  --warning:        #C87B2E;
+  --error:          #C1392B;
+}
+
+/* ── Global Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography — Serif headlines ─────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+}
+
+/* ── Utility: spin animation (used by loading spinners) ──────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ── Legacy classes (kept for pages that still reference them) ────────────── */
+.hero-gradient {
+  background: linear-gradient(135deg, #FFFBF5 0%, #FDF6EC 50%, #FAF0E3 100%);
+}
+
+.feature-card {
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(180, 86, 62, 0.12);
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: white;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(180, 86, 62, 0.32);
+}
+
+.float {
+  animation: float 4s infinite ease;
+}
